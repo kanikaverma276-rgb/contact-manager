@@ -30,6 +30,7 @@ function renderDetails(event) {
     inputNumber.value = "";
     inputMail.value = "";
     render ()
+
 };
 
 function render (){
@@ -42,51 +43,61 @@ function render (){
     favDisplay.addEventListener("click",function(){
         viewFavorites(AllFavorites)
     });
-    // const br = document.createElement("br");
+  
     inputDetails.appendChild(favDisplay)
 
     
     for(let i=0; i<details.length; i++){
+
     const divBox = document.createElement("div");
+
+
     const name = document.createElement("p");
-    name.textContent = details[i].name
+    name.textContent = details[i].name;
+
     const number = document.createElement("p");
-    number.textContent = details[i].number
+    number.textContent = details[i].number;
+
     const email = document.createElement("p");
-    email.textContent = details[i].email
+    email.textContent = details[i].email;
+
     const deletebtn = document.createElement("button");
     deletebtn.textContent = "Delete";
     deletebtn.type = "button" ;
     deletebtn.addEventListener("click", function(event){
         deleteContact(event, details[i])
-    })
-    // const editbtn = document.createElement("button");
-    // editbtn.textContent = "Edit";
-    // editbtn.addEventListener("click", editContact)
+    });
+
+    const editbtn = document.createElement("button");
+    editbtn.textContent = "Edit";
+    editbtn.type = "button" ;
+    editbtn.addEventListener("click", function(event){
+        editContact(event,details[i])
+    });
+
     const favbtn = document.createElement("button");
     favbtn.textContent = "Add to favorite";
     favbtn.addEventListener("click",function(event){
         favoriteContact(event, details[i])
-    })
+    });
+
     divBox.appendChild(name)
     divBox.appendChild(number)
     divBox.appendChild(email)
     divBox.appendChild(deletebtn)
-    // divBox.appendChild(editbtn)
+    divBox.appendChild(editbtn)
     divBox.appendChild(favbtn)
     inputDetails.appendChild(divBox)
+
+    const line = document.createElement("hr");
+    inputDetails.appendChild(line);
     }
 
 };
 
 function deleteContact(event, index){
-        console.log(index)
-
+       
     const deleteIndex = details.indexOf(index)
-        console.log(index)
-        console.log(details)
-
-        console.log(deleteIndex)
 
     if(deleteIndex !== -1){
         details.splice(deleteIndex,1)
@@ -95,18 +106,52 @@ function deleteContact(event, index){
 };
 
 
-// function editContact(event){
-//     event.target.parentElement.remove()
-// };
+function editContact(event,contact){
+
+    const currentButton = event.currentTarget;
+
+    const divBox = currentButton.parentElement;
+
+    if (currentButton.textContent === "Edit") {
+
+        const editName = document.createElement("input");
+        editName.value = contact.name;
+
+        const editNumber = document.createElement("input");
+        editNumber.value = contact.number;
+
+        const editEmail = document.createElement("input");
+        editEmail.value = contact.email;
+
+        const paragraphs = divBox.querySelectorAll("p");
+
+        paragraphs[0].replaceWith(editName);
+        paragraphs[1].replaceWith(editNumber);
+        paragraphs[2].replaceWith(editEmail);
+
+        currentButton.textContent = "Save";
+
+    } else {
+
+        const inputs = divBox.querySelectorAll("input");
+
+        contact.name = inputs[0].value;
+        contact.number = inputs[1].value;
+        contact.email = inputs[2].value;
+
+        render();
+    }
+}
+
+
 
 function favoriteContact(event, contact){
     const currentButton = event.currentTarget;
     if (currentButton.innerText === "Add to favorite"){
-    AllFavorites.push(contact)
-    currentButton.innerText = "Remove from favorite";
+            AllFavorites.push(contact)
+        currentButton.innerText = "Remove from favorite";
     } else{
         const index = AllFavorites.indexOf(contact)
-        console.log(index)
         if (index !== -1){
            AllFavorites.splice(index,1) 
         }
@@ -141,5 +186,10 @@ function viewFavorites(AllFavorites){
     favDivBox.appendChild(number)
     favDivBox.appendChild(email)
     favDetails.appendChild(favDivBox)
+    
+    
+    const lines = document.createElement("hr");
+    favDetails.appendChild(lines);
     }
 }
+
