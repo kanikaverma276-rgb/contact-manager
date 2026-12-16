@@ -7,9 +7,9 @@
     <form id="inputBox">
         <h2>My contacts</h2>
         <label for="inputName">Name:</label>
-        <input type="text" id="inputName" placeholder="Enter Name">
+        <input type="text" id="inputName" placeholder="Enter Name" required>
         <label for="inputNumber">Number:</label>
-        <input type="tel" id="inputNumber" placeholder="Enter Number">
+        <input id="inputNumber" type="tel" maxlength="10" minlength="10" pattern="[0-9]{10}" placeholder="Enter Number" required>
         <label for="inputMail">E Mail:</label>
         <input type="email" id="inputMail" placeholder="Enter Email">
         <button type="submit" id="addToContactBtn">Add to Contact</button>
