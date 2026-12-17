@@ -1,4 +1,4 @@
-#addToContactBtn{
+/* #addToContactBtn{
     background-color: green;
     color: white;
     padding: 5px;
@@ -39,4 +39,223 @@ body{
     color: white;
     padding: 5px;
 }
+ */
 
+
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(135deg, #eeeaff, #f8f7ff, #e8eaff);
+    min-height: 100vh;
+    padding: 50px 20px;
+    color: #252344;
+}
+
+/* Main form */
+
+#inputBox {
+    max-width: 520px;
+    margin: 0 auto 35px;
+    padding: 35px;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 12px 35px rgba(75, 60, 130, 0.10);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#inputBox h2 {
+    font-size: 27px;
+    font-weight: 800;
+    margin-bottom: 12px;
+    color: #37316d;
+}
+
+label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #625e7e;
+}
+
+input {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #e2e0ef;
+    border-radius: 10px;
+    outline: none;
+    font-size: 14px;
+    font-family: inherit;
+    background: #faf9ff;
+    transition: 0.2s ease;
+}
+
+input:focus {
+    border-color: #7965db;
+    background: white;
+    box-shadow: 0 0 0 3px rgba(121, 101, 219, 0.12);
+}
+
+#addToContactBtn {
+    margin-top: 12px;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    background: #6654cf;
+    color: white;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+#addToContactBtn:hover {
+    background: #5140b5;
+    transform: translateY(-2px);
+}
+
+/* Contact list */
+
+#inputDetails,
+#favDetails {
+    max-width: 800px;
+    margin: auto;
+}
+
+#inputDetails > button:first-child,
+#favDetails > button {
+    display: block;
+    margin: 0 auto 22px;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 10px;
+    background: #e5e0ff;
+    color: #5947bd;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+#inputDetails > div,
+#favDetails > div {
+    background: white;
+    padding: 22px;
+    margin-bottom: 16px;
+    border: 1px solid #eeecf7;
+    border-radius: 16px;
+    box-shadow: 0 5px 18px rgba(75, 60, 130, 0.06);
+    transition: 0.2s ease;
+}
+
+#inputDetails > div:hover,
+#favDetails > div:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(75, 60, 130, 0.10);
+}
+
+/* Contact information */
+
+#inputDetails p,
+#favDetails p {
+    font-size: 14px;
+    margin-bottom: 9px;
+    color: #66627c;
+    overflow-wrap: anywhere;
+}
+
+#inputDetails p:first-child,
+#favDetails p:first-child {
+    font-size: 17px;
+    font-weight: 700;
+    color: #302b55;
+    margin-bottom: 13px;
+}
+
+/* Contact buttons */
+
+#inputDetails button,
+#favDetails button {
+    font-family: inherit;
+}
+
+#inputDetails > div button {
+    padding: 9px 15px;
+    margin: 12px 7px 0 0;
+    border: none;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+#inputDetails > div button:hover {
+    transform: translateY(-2px);
+    filter: brightness(0.96);
+}
+
+.delete-Button {
+    background: #ffe8e8;
+    color: #d34242;
+}
+
+.edit-Button {
+    background: #e8edff;
+    color: #4d64c8;
+}
+
+.fav-Button {
+    background: #fff0d9;
+    color: #b77a16;
+}
+
+.back-button {
+    background: #e5e0ff;
+    color: #5947bd;
+}
+
+/* Edit mode inputs */
+
+#inputDetails > div input {
+    margin-bottom: 10px;
+}
+
+/* Hide unnecessary horizontal lines */
+
+#inputDetails hr,
+#favDetails hr {
+    display: none;
+}
+
+/* Mobile responsive */
+
+@media (max-width: 600px) {
+    body {
+        padding: 25px 14px;
+    }
+
+    #inputBox {
+        padding: 25px 20px;
+    }
+
+    #inputBox h2 {
+        font-size: 23px;
+    }
+
+    #inputDetails > div,
+    #favDetails > div {
+        padding: 18px;
+    }
+
+    #inputDetails > div button {
+        margin-top: 10px;
+    }
+}
